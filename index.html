@@ -46,6 +46,7 @@ input,select,textarea,button{font:inherit}
 /* Social icon links, used in both the contact block and the header nav.
    Declared after .sla-contact so it wins the equal-specificity :hover tie. */
 .sla-social a{transition:opacity .18s ease}
+.sla-social svg{stroke-width:1.5}
 .sla-social a:hover{text-decoration:none;opacity:.6}
 /* Nav links in capitals, spaced like the Work, Services and About labels. */
 header nav[aria-label="Primary"] > a{text-transform:uppercase;letter-spacing:.12em;font-size:13px}
@@ -408,9 +409,10 @@ img { max-width: 100%; }
   [data-filter]::after{left:0}
   #work > div[style*="columns"]{columns:2 !important;column-gap:8px !important}
   #work a[data-type]{margin-bottom:8px !important}
-  .sla-cap{left:6px;bottom:6px;max-width:calc(100% - 12px);padding:6px 8px;gap:2px}
-  .sla-cap b{font-size:13px;line-height:1.2}
-  .sla-cap i{font-size:8.5px;letter-spacing:.1em}
+  /* The photos are small here, so the caption is a slim chip with the name only; the filters and the case study give the type. */
+  .sla-cap{left:4px;bottom:4px;max-width:calc(100% - 8px);padding:3px 7px 4px;gap:0}
+  .sla-cap b{font-size:clamp(10px,2.9vw,11.5px);line-height:1.2;letter-spacing:0;text-wrap:balance}
+  .sla-cap i{display:none}
 
   /* Services: compact cards, process lists fold. */
   .svc{padding-top:48px;padding-bottom:48px}
@@ -441,15 +443,18 @@ img { max-width: 100%; }
   #contact-form{gap:16px !important}
   #contact-form textarea{min-height:96px}
   #contact-form button[type="submit"]{width:100%;min-height:52px !important}
-  #contact > div:first-child > div:first-child{order:2;flex-direction:row !important;align-items:center;gap:0 !important}
-  .sla-silhouette{order:0;flex:0 0 36%;width:36% !important;max-width:160px;margin:0;padding-right:16px;box-sizing:border-box}
-  .sla-contact{order:1;flex:1;min-width:0;flex-direction:column !important;gap:2px !important;
-    padding-left:16px;border-left:1px solid #E6E6E6;font-size:14px !important;line-height:1.45 !important}
-  .sla-contact > div:first-child{gap:0 !important}
-  .sla-contact > div:first-child > a{min-height:44px;align-items:center !important}
-  .sla-contact .sla-social{flex-direction:row !important;justify-content:flex-start !important;gap:2px !important;
-    margin-left:-10px;padding:0 !important;border-left:0 !important}
-  .sla-contact .sla-social a{width:44px;height:44px;align-items:center;justify-content:center}
+  /* Two equal columns of one height: the picture's top and bottom line up with the details. */
+  #contact > div:first-child > div:first-child{order:2;display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:stretch;gap:0 !important;width:100%;max-width:440px;justify-self:center}
+  /* Where the details run taller than the picture, it fills the height and trims its sides. */
+  .sla-silhouette{width:100% !important;height:100% !important;object-fit:cover;object-position:50% 100%;margin:0;padding-right:10px;box-sizing:border-box}
+  .sla-contact{min-width:0;flex-direction:column !important;justify-content:space-between;gap:0 !important;
+    padding-left:10px;border-left:1px solid #E6E6E6;font-size:clamp(11.5px,3.35vw,14px) !important;line-height:1.4 !important}
+  .sla-contact > div:first-child{display:contents !important}
+  .sla-contact > div:first-child > a{min-height:32px;align-items:center !important;gap:8px !important}
+  .sla-contact .sla-social{flex:none !important;flex-direction:row !important;justify-content:flex-start !important;gap:0 !important;
+    margin:24px 0 0 -10px;padding:0 !important;border-left:0 !important}   /* the extra top margin sets the icons apart */
+  .sla-contact .sla-social a{width:44px;height:32px;align-items:center;justify-content:center}
 
   /* The Services intro sits in a <header>, so the generic phone padding for header > div pushed it in. */
   .svc__intro > div{padding-left:0 !important;padding-right:0 !important}
@@ -521,7 +526,7 @@ img { max-width: 100%; }
         <a href="#contact-form" data-action="close-menu">Contact</a>
       </nav>
       <div class="sla-menu__foot">
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=970+N+Broadway+Suite+107+Los+Angeles+CA+90012" target="_blank" rel="noopener">970 N. Broadway, Suite 107<br>Los Angeles, CA 90012</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=970+N+Broadway+Suite+107+Los+Angeles+CA+90012" target="_blank" rel="noopener">970 N. Broadway, Suite&nbsp;107<br>Los Angeles, CA&nbsp;90012</a>
         <a href="tel:+13236883318">(323) 688-3318</a>
         <a href="mailto:info@scaleslab.com">info@scaleslab.com</a>
         <div class="sla-menu__social">
@@ -735,9 +740,9 @@ img { max-width: 100%; }
       <header class="svc__intro">
         <div class="svc__intro-head">
           <p class="svc__eyebrow">Services</p>
-          <h2 class="svc__title" id="svc-title">What we design, <span class="svc__quiet">across diverse typologies.</span></h2>
+          <h2 class="svc__title" id="svc-title">What we design, <span class="svc__quiet">and how we get it built.</span></h2>
         </div>
-        <p class="svc__lede">We take projects from the first feasibility study through permits and construction, across six building types.</p>
+        <p class="svc__lede">We take projects from the first feasibility study through permits and construction, across diverse typologies.</p>
       </header>
 
       <!-- Architecture -->
@@ -919,7 +924,7 @@ img { max-width: 100%; }
         <img loading="lazy" decoding="async" class="sla-silhouette" src="images/site/downtown-la-skyline-silhouette.webp" alt="Silhouette of a figure filled with the downtown Los Angeles skyline" style="display: block; width: 100%; height: auto">
         <address class="sla-contact" style="font-style: normal; text-align: left; font-size: 15px; line-height: 1.7; color: #6B6B6B; display: flex; align-items: stretch; gap: 26px">
          <div style="display: flex; flex-direction: column; gap: 12px">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=970+N+Broadway+Suite+107+Los+Angeles+CA+90012" target="_blank" rel="noopener" aria-label="970 N. Broadway, Suite 107, Los Angeles, CA 90012 — view on Google Maps" style="display: flex; align-items: flex-start; gap: 10px; color: rgba(0,0,0,0.85)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E2382F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>970 N. Broadway, Suite 107<br>Los Angeles, CA 90012</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=970+N+Broadway+Suite+107+Los+Angeles+CA+90012" target="_blank" rel="noopener" aria-label="970 N. Broadway, Suite 107, Los Angeles, CA 90012 — view on Google Maps" style="display: flex; align-items: flex-start; gap: 10px; color: rgba(0,0,0,0.85)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E2382F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 5px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>970 N. Broadway, Suite&nbsp;107<br>Los Angeles, CA&nbsp;90012</span></a>
           <a href="tel:+13236883318" aria-label="Call (323) 688-3318" style="display: flex; align-items: center; gap: 10px; color: rgba(0,0,0,0.85)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E2382F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(323) 688-3318</a>
           <a href="mailto:info@scaleslab.com" aria-label="Email info@scaleslab.com" style="display: flex; align-items: center; gap: 10px; color: rgba(0,0,0,0.85)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E2382F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@scaleslab.com</a>
          </div>
@@ -1169,7 +1174,7 @@ img { max-width: 100%; }
   var phone = window.matchMedia('(max-width: 700px)');
   function onPhoneChange(fn) { if (phone.addEventListener) phone.addEventListener('change', fn); else phone.addListener(fn); }
   onPhoneChange(function () { if (!phone.matches) setMenu(false); });
-  // Phones: the three process lists fold away under their headings.
+  // Phones: the three process lists fold away under their headings, all closed to start.
   (function () {
     var phases = Array.prototype.slice.call(document.querySelectorAll('.svc__phase'));
     function sync() {
@@ -1191,7 +1196,6 @@ img { max-width: 100%; }
       list.id = 'svc-list-' + (i + 1);
       b.setAttribute('aria-controls', list.id);
       ph.classList.add('has-acc');
-      if (i === 0) ph.classList.add('is-open');
       b.addEventListener('click', function () { if (phone.matches) { ph.classList.toggle('is-open'); sync(); } });
     });
     sync();
