@@ -100,6 +100,7 @@ header nav[aria-label="Primary"] > a{text-transform:uppercase;letter-spacing:.12
 .svc__card-name{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:500}
 
 .svc__card-items{margin:0;font-size:15px;line-height:1.65;color:var(--svc-muted)}
+.svc__item{white-space:nowrap}   /* breaks fall between items, so each dot stays after its item */
 /* The chosen Work filter gets a red dot under its label, same red as the info cards' dots. */
 [data-filter]{position:relative;text-transform:uppercase;letter-spacing:.12em;font-size:14px}
 [data-filter]::after{content:"";position:absolute;left:-15px;top:50%;width:7px;height:7px;
@@ -734,7 +735,7 @@ img { max-width: 100%; }
       <header class="svc__intro">
         <div class="svc__intro-head">
           <p class="svc__eyebrow">Services</p>
-          <h2 class="svc__title" id="svc-title">What we design, <span class="svc__quiet">and how we get it built.</span></h2>
+          <h2 class="svc__title" id="svc-title">What we design, <span class="svc__quiet">across diverse typologies.</span></h2>
         </div>
         <p class="svc__lede">We take projects from the first feasibility study through permits and construction, across six building types.</p>
       </header>
@@ -752,7 +753,7 @@ img { max-width: 100%; }
                 Housing
               </h4>
             </div>
-            <p class="svc__card-items">Multifamily <span class="svc__dot">·</span> Mixed-use <span class="svc__dot">·</span> Single-family residences <span class="svc__dot">·</span> Small lot subdivisions <span class="svc__dot">·</span> Townhomes <span class="svc__dot">·</span> ADUs and pre-approved plans</p>
+            <p class="svc__card-items"><span class="svc__item">Multifamily <span class="svc__dot">·</span></span> <span class="svc__item">Mixed-use <span class="svc__dot">·</span></span> <span class="svc__item">Single-family residences <span class="svc__dot">·</span></span> <span class="svc__item">Small lot subdivisions <span class="svc__dot">·</span></span> <span class="svc__item">Townhomes <span class="svc__dot">·</span></span> <span class="svc__item">ADUs and pre-approved plans</span></p>
           </article>
 
           <article class="svc__card">
@@ -761,7 +762,7 @@ img { max-width: 100%; }
                 Commercial
               </h4>
             </div>
-            <p class="svc__card-items">Shopping centers <span class="svc__dot">·</span> Street retail <span class="svc__dot">·</span> Entertainment <span class="svc__dot">·</span> Office buildings <span class="svc__dot">·</span> Coworking <span class="svc__dot">·</span> Office renovations</p>
+            <p class="svc__card-items"><span class="svc__item">Shopping centers <span class="svc__dot">·</span></span> <span class="svc__item">Outlet centers <span class="svc__dot">·</span></span> <span class="svc__item">Lifestyle centers <span class="svc__dot">·</span></span> <span class="svc__item">Neighborhood &amp; strip centers <span class="svc__dot">·</span></span> <span class="svc__item">Street retail <span class="svc__dot">·</span></span> <span class="svc__item">Flagship retail <span class="svc__dot">·</span></span> <span class="svc__item">Standalone &amp; pad retail <span class="svc__dot">·</span></span> <span class="svc__item">Food halls &amp; dining <span class="svc__dot">·</span></span> <span class="svc__item">Entertainment <span class="svc__dot">·</span></span> <span class="svc__item">Office buildings <span class="svc__dot">·</span></span> <span class="svc__item">Creative office <span class="svc__dot">·</span></span> <span class="svc__item">Corporate campuses <span class="svc__dot">·</span></span> <span class="svc__item">Coworking <span class="svc__dot">·</span></span> <span class="svc__item">Tenant improvements</span></p>
           </article>
 
           <article class="svc__card">
@@ -770,7 +771,7 @@ img { max-width: 100%; }
                 Hospitality
               </h4>
             </div>
-            <p class="svc__card-items">Hotels <span class="svc__dot">·</span> Hotel renovations <span class="svc__dot">·</span> Restaurants</p>
+            <p class="svc__card-items"><span class="svc__item">Hotels <span class="svc__dot">·</span></span> <span class="svc__item">Boutique hotels <span class="svc__dot">·</span></span> <span class="svc__item">Hotel renovations <span class="svc__dot">·</span></span> <span class="svc__item">Extended-stay hotels <span class="svc__dot">·</span></span> <span class="svc__item">Restaurants <span class="svc__dot">·</span></span> <span class="svc__item">Cafes &amp; bars <span class="svc__dot">·</span></span> <span class="svc__item">Spas &amp; wellness <span class="svc__dot">·</span></span> <span class="svc__item">Event venues</span></p>
           </article>
 
           <article class="svc__card">
@@ -779,7 +780,7 @@ img { max-width: 100%; }
                 Industrial
               </h4>
             </div>
-            <p class="svc__card-items">Industrial buildings <span class="svc__dot">·</span> Showrooms</p>
+            <p class="svc__card-items"><span class="svc__item">Warehouses <span class="svc__dot">·</span></span> <span class="svc__item">Distribution centers <span class="svc__dot">·</span></span> <span class="svc__item">Manufacturing <span class="svc__dot">·</span></span> <span class="svc__item">Cold storage <span class="svc__dot">·</span></span> <span class="svc__item">Industrial condos <span class="svc__dot">·</span></span> <span class="svc__item">Flex / R&amp;D <span class="svc__dot">·</span></span> <span class="svc__item">Showrooms</span></p>
           </article>
 
           <article class="svc__card">
@@ -788,7 +789,7 @@ img { max-width: 100%; }
                 Healthcare
               </h4>
             </div>
-            <p class="svc__card-items">Medical office buildings <span class="svc__dot">·</span> Medical centers</p>
+            <p class="svc__card-items"><span class="svc__item">Medical office buildings <span class="svc__dot">·</span></span> <span class="svc__item">Medical centers <span class="svc__dot">·</span></span> <span class="svc__item">Ambulatory surgery centers <span class="svc__dot">·</span></span> <span class="svc__item">OSHPD / HCAI facilities <span class="svc__dot">·</span></span> <span class="svc__item">Dental offices <span class="svc__dot">·</span></span> <span class="svc__item">Physical therapy offices</span></p>
           </article>
 
           <article class="svc__card">
@@ -797,7 +798,7 @@ img { max-width: 100%; }
                 Institutional
               </h4>
             </div>
-            <p class="svc__card-items">Educational <span class="svc__dot">·</span> Religious</p>
+            <p class="svc__card-items"><span class="svc__item">Educational <span class="svc__dot">·</span></span> <span class="svc__item">Religious <span class="svc__dot">·</span></span> <span class="svc__item">Civic &amp; municipal <span class="svc__dot">·</span></span> <span class="svc__item">Nonprofit facilities</span></p>
           </article>
 
         </div>
